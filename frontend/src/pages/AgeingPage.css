@@ -1,0 +1,439 @@
+/* The ageing builder follows the app's theme tokens like every other page --
+   only the Excel it writes keeps the Collections team's house format. */
+
+.ageing-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2.4rem 0 3rem;
+  background:
+    linear-gradient(135deg, rgba(99, 102, 241, 0.18) 0%, rgba(6, 182, 212, 0.10) 48%, transparent 100%),
+    var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ageing-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(620px 320px at 82% -10%, var(--primary-glow), transparent 68%);
+  pointer-events: none;
+}
+.ageing-hero-inner { position: relative; max-width: 1400px; margin: 0 auto; padding: 0 1.75rem; }
+
+.ageing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--primary-light);
+  margin-bottom: 0.6rem;
+}
+.ageing-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
+
+.ageing-hero h1 { font-size: clamp(1.5rem, 2.6vw, 2.15rem); font-weight: 800; line-height: 1.15; }
+.ageing-hero h1 em { font-style: normal; color: var(--primary-light); }
+.ageing-hero p { margin: 0.6rem 0 0; max-width: 680px; font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+.ageing-steps { display: flex; flex-wrap: wrap; gap: 0; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+.ageing-steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1.05rem 0.45rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+}
+.ageing-steps li:first-child { border-radius: var(--radius-full) 0 0 var(--radius-full); }
+.ageing-steps li:last-child { border-radius: 0 var(--radius-full) var(--radius-full) 0; }
+.ageing-steps li + li { border-left: none; }
+.ageing-steps .n {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-dim);
+}
+.ageing-steps li.active { color: var(--text-bright); border-color: var(--border-glow); }
+.ageing-steps li.active .n {
+  background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+  color: #fff;
+  border-color: transparent;
+}
+.ageing-steps li.done .n { background: var(--emerald); color: #fff; border-color: transparent; }
+
+.ageing-body {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1.6rem 1.75rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ------------------------------------------------------------ upload */
+.ageing-panel { display: grid; grid-template-columns: 1.4fr 1fr; overflow: hidden; }
+@media (max-width: 900px) { .ageing-panel { grid-template-columns: 1fr; } }
+
+.ageing-dropzone {
+  padding: 1.6rem 1.75rem;
+  border-right: 1px solid var(--border-subtle);
+  text-align: center;
+  cursor: pointer;
+  transition: background var(--transition-smooth);
+}
+@media (max-width: 900px) {
+  .ageing-dropzone { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+}
+.ageing-dropzone:hover, .ageing-dropzone.dragging { background: var(--bg-card-hover); }
+.ageing-dropzone:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -4px; }
+
+.ageing-dz-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.75rem;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+  box-shadow: 0 6px 18px -4px var(--primary-glow);
+}
+.ageing-dz-icon svg { width: 22px; height: 22px; color: #fff; }
+.ageing-dz-title { font-size: 0.95rem; font-weight: 700; color: var(--text-bright); }
+.ageing-dz-hint { margin-top: 0.35rem; font-size: 0.78rem; color: var(--text-muted); line-height: 1.55; }
+
+.ageing-dz-file {
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: var(--emerald-glow);
+  border: 1px solid var(--emerald);
+  font-size: 0.78rem;
+  text-align: left;
+  line-height: 1.6;
+  color: var(--text-main);
+}
+.ageing-dz-file.err { background: rgba(244, 63, 94, 0.12); border-color: var(--rose); color: var(--rose); }
+.ageing-dz-err { color: var(--rose); margin-top: 0.3rem; }
+.ageing-chip {
+  display: inline-block;
+  margin: 0.2rem 0.35rem 0 0;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+.ageing-controls {
+  padding: 1.6rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  justify-content: center;
+}
+.ageing-controls .btn { width: 100%; }
+.ageing-stale {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--amber);
+}
+.ageing-stale svg { width: 14px; height: 14px; }
+
+/* ------------------------------------------------------------ params */
+.ageing-params { padding: 1.1rem 1.4rem; }
+.ageing-params-head {
+  display: flex;
+  gap: 0.9rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.ageing-params-hint { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 0.75rem; color: var(--text-dim); }
+
+.ageing-chips { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+.ageing-param-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-glow);
+  border: 1px solid var(--border-glow);
+  color: var(--primary-light);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.ageing-param-chip button {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.ageing-param-chip button:hover { opacity: 1; color: var(--rose); }
+.ageing-param-chip svg { width: 11px; height: 11px; }
+
+.ageing-param-add { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.ageing-param-add select { width: auto; min-width: 150px; font-size: 0.8rem; padding: 0.45rem 0.6rem; }
+.ageing-param-add input[type='number'] { width: 118px; font-family: var(--font-mono); font-size: 0.8rem; padding: 0.45rem 0.6rem; }
+.ageing-param-add .btn { font-size: 0.8rem; padding: 0.45rem 0.9rem; }
+.ageing-dash { color: var(--text-dim); }
+.ageing-reset {
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.76rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ageing-reset:hover { color: var(--primary-light); }
+
+/* -------------------------------------------------------------- tabs */
+.ageing-tabs { display: flex; gap: 0.55rem; flex-wrap: wrap; align-items: center; }
+.ageing-tabs-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+.ageing-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+.ageing-tab:hover { border-color: var(--border-glow); color: var(--text-bright); }
+.ageing-tab.on {
+  background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+.ageing-tab .cnt { font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.75; }
+.ageing-tab .x { opacity: 0.55; font-size: 0.95rem; line-height: 1; }
+.ageing-tab .x:hover { opacity: 1; color: var(--rose); }
+
+/* -------------------------------------------------------------- KPIs */
+.ageing-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 1rem; }
+.ageing-kpi {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.15rem 1.1rem;
+  border-radius: var(--radius-md);
+}
+.ageing-kpi::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+.ageing-kpi.alert::before { background: linear-gradient(90deg, var(--amber), var(--rose)); }
+.ageing-kpi .k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.ageing-kpi .v {
+  font-size: clamp(1.3rem, 1.7vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-bright);
+}
+.ageing-kpi.alert .v { color: var(--rose); }
+.ageing-kpi .s { font-size: 0.74rem; color: var(--text-muted); }
+
+/* ------------------------------------------------------ distribution */
+.ageing-dist { padding: 1.25rem 1.4rem; }
+.ageing-dist h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.8rem;
+}
+.ageing-bar {
+  display: flex;
+  height: 18px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+.ageing-bar span { height: 100%; min-width: 0; transition: width 0.6s cubic-bezier(0.2, 0.7, 0.3, 1); }
+.ageing-legend {
+  display: flex;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  margin-top: 0.8rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+.ageing-legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.ageing-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+/* ------------------------------------------------------------- table */
+.ageing-table-card { overflow: hidden; }
+.ageing-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding: 1.15rem 1.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ageing-table-head h2 { font-size: 1.02rem; font-weight: 700; }
+.ageing-table-head p { margin: 0.2rem 0 0; font-size: 0.76rem; color: var(--text-muted); }
+.ageing-table-tools { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+
+.ageing-crit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--rose);
+  background: rgba(244, 63, 94, 0.10);
+  color: var(--rose);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+.ageing-crit-btn:hover { background: rgba(244, 63, 94, 0.18); }
+.ageing-crit-btn.on { background: var(--rose); color: #fff; }
+.ageing-crit-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.ageing-search { position: relative; }
+.ageing-search svg {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.ageing-search input { width: 230px; padding-left: 2.1rem; border-radius: var(--radius-full); font-size: 0.8rem; }
+
+.ageing-scroller { overflow: auto; max-height: 68vh; }
+.ageing-table-card table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8rem; }
+.ageing-table-card th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 42px;
+  padding: 0 0.85rem;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+}
+.ageing-table-card th.sortable { cursor: pointer; user-select: none; }
+.ageing-table-card th.sortable:hover { background: var(--bg-card-hover); color: var(--text-bright); }
+.ageing-table-card td {
+  padding: 0.55rem 0.7rem;
+  vertical-align: top;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+}
+.ageing-table-card tbody tr:hover td { background: var(--bg-card-hover); }
+.ageing-table-card td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ageing-table-card td.ctr { text-align: center; color: var(--text-dim); font-family: var(--font-mono); }
+.ageing-table-card td.assign { font-weight: 700; color: var(--primary-light); font-family: var(--font-mono); }
+
+.ageing-table-card tr.crit td { background: rgba(244, 63, 94, 0.10); }
+.ageing-table-card tr.crit:hover td { background: rgba(244, 63, 94, 0.16); }
+.ageing-table-card tr.crit td:first-child { box-shadow: inset 3px 0 0 var(--rose); }
+
+.ageing-table-card .pill {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.ageing-table-card .pill.hot {
+  background: rgba(244, 63, 94, 0.16);
+  color: var(--rose);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+}
+
+.ageing-table-card tr.total td {
+  position: sticky;
+  bottom: 0;
+  background: var(--bg-surface);
+  font-weight: 800;
+  color: var(--text-bright);
+  border-top: 1px solid var(--border-glow);
+}
+
+.ageing-table-card td.remarks { min-width: 230px; max-width: 340px; white-space: normal; }
+.ageing-table-card td.remarks:empty::before {
+  content: 'Click to add remark…';
+  color: var(--text-dim);
+  font-style: italic;
+}
+.ageing-table-card td.remarks:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+  background: var(--bg-card-hover);
+  color: var(--text-bright);
+}
+
+.ageing-method {
+  font-size: 0.75rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+  max-width: 960px;
+}
+.ageing-method strong { color: var(--text-muted); }

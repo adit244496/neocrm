@@ -1,0 +1,63 @@
+.ds-table-card { padding: 0; overflow: hidden; }
+.ds-scroll { overflow: auto; }
+
+.ds-table-card table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.8rem; }
+.ds-table-card th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ds-table-card td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.ds-table-card th.num, .ds-table-card td.num { text-align: right; }
+.ds-table-card tbody tr:hover td { background: var(--bg-card-hover); }
+.ds-table-card tr.inactive td { opacity: 0.6; }
+.ds-none { text-align: center; color: var(--text-dim); padding: 2.5rem !important; }
+
+.ds-status {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ds-status.ok { background: var(--emerald-glow); color: var(--emerald); border: 1px solid var(--emerald); }
+.ds-status.gone { background: rgba(245, 158, 11, 0.14); color: var(--amber); border: 1px solid var(--amber); }
+.ds-status.error { background: rgba(244, 63, 94, 0.14); color: var(--rose); border: 1px solid var(--rose); }
+
+.ds-actions .btn { padding: 0.28rem 0.6rem; font-size: 0.74rem; }
+.ds-foot {
+  margin: 0;
+  padding: 0.9rem 1.2rem 1.1rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ds-folder-card { padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.ds-folder-form label { display: flex; align-items: center; gap: 0.4rem; }
+.ds-folder-form label svg { width: 15px; height: 15px; }
+.ds-folder-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.ds-folder-row input { flex: 1 1 320px; min-width: 0; }
+.ds-folder-row .btn { white-space: nowrap; }
+.ds-folder-meta {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+}

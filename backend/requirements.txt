@@ -1,0 +1,23 @@
+Flask>=3.0,<4.0
+Flask-CORS>=4.0,<5.0
+sqlalchemy>=2.0,<3.0
+pg8000>=1.30
+python-dotenv>=1.0
+PyJWT>=2.8
+passlib[bcrypt]>=1.7.4
+# Pinned below 4.1: passlib 1.7.4 reads bcrypt.__about__.__version__, which
+# bcrypt removed in 4.1. Newer bcrypt still hashes fine but logs a spurious
+# error on every call.
+bcrypt>=4.0.1,<4.1
+
+pytest>=8.0
+
+# Production WSGI server, started by deploy/serve.py. waitress rather than
+# gunicorn because it also runs on Windows, where this app is developed.
+waitress>=3.0
+
+# BRS reconciliation tool: the AI engines (app/brs_engine.py) and encryption
+# of the API keys an admin saves (app/core/secrets.py).
+anthropic>=2.20
+requests>=2.31
+cryptography>=42

@@ -1,0 +1,74 @@
+.um-create { padding: 1.3rem 1.4rem; }
+.um-create h2 { font-size: 1rem; font-weight: 700; margin-bottom: 0.9rem; }
+.um-create form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.9rem;
+  align-items: end;
+}
+.um-create .btn { height: 38px; }
+.um-field { display: flex; flex-direction: column; }
+
+.um-table-card { padding: 0; overflow: hidden; }
+.um-scroll { overflow: auto; }
+.um-table-card table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.82rem; }
+.um-table-card th {
+  padding: 0.75rem 0.9rem;
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.um-table-card td {
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  vertical-align: middle;
+}
+.um-table-card tbody tr:hover td { background: var(--bg-card-hover); }
+.um-table-card select { width: auto; min-width: 110px; padding: 0.35rem 0.5rem; font-size: 0.78rem; }
+.um-table-card .btn { padding: 0.3rem 0.65rem; font-size: 0.75rem; }
+.um-none { text-align: center; color: var(--text-dim); padding: 2.5rem !important; }
+
+.um-you { margin-left: 0.4rem; }
+.um-flag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: var(--radius-full);
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+}
+
+.um-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-main);
+  cursor: pointer;
+}
+.um-toggle input { width: auto; accent-color: var(--primary); }
+
+.um-foot {
+  margin: 0;
+  padding: 0.9rem 1.2rem 1.1rem;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.um-role-fixed { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; color: var(--text-main); }
+.um-role-fixed svg { width: 13px; height: 13px; color: var(--text-dim); }

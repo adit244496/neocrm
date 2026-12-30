@@ -1,0 +1,75 @@
+.dup-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.dup-hint { margin: 0; font-size: 0.76rem; color: var(--text-muted); }
+.dup-none { margin: 0; padding: 1rem 0; text-align: center; font-size: 0.8rem; color: var(--text-dim); }
+
+.dup-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  /* The list scrolls itself. It must not be a shrinkable flex item with
+     overflow hidden: that squeezed it to the cap and clipped the rows. */
+  flex-shrink: 0;
+  max-height: 45vh;
+  overflow-y: auto;
+}
+.dup-list li + li { border-top: 1px solid var(--border-subtle); }
+
+.dup-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: none;
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.8rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+.dup-row:hover { background: var(--bg-card-hover); }
+
+.dup-chevron {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast);
+}
+.dup-list li.open .dup-chevron { transform: rotate(90deg); color: var(--primary-light); }
+
+.dup-column { font-weight: 600; color: var(--text-bright); }
+.dup-stats { margin-left: auto; font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; }
+
+.dup-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.2rem 0.85rem 0.85rem 2.2rem;
+}
+
+.dup-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 320px;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  font-size: 0.75rem;
+}
+.dup-chip-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-main); }
+.dup-chip-count { flex-shrink: 0; color: var(--primary-light); font-weight: 600; }
+
+.dup-more { align-self: center; font-size: 0.74rem; color: var(--text-dim); }

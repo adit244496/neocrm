@@ -1,0 +1,461 @@
+/* =========================================================================
+   Design tokens.
+
+   The look, carried over from the single-file NEO Sales MIS console: near
+   black surfaces with translucent cards over them, an indigo/cyan accent
+   pair, wide radii, and diffuse shadows. Dark is the default and
+   [data-theme='light'] overrides, set on <html> by ThemeContext.
+
+   Everything visual in this app is keyed to these variables, so the two
+   blocks below are the whole theme -- a page or component stylesheet that
+   hardcodes a colour instead is a bug, because it will not follow the light
+   theme.
+   ========================================================================= */
+:root {
+  /* Energy-saving true OLED black palette:
+     #000000 turns off OLED subpixels completely, dramatically reducing display power draw.
+     Surfaces and cards use pitch black with crisp borders rather than energy-wasting glowing fills. */
+  --bg-base: #000000;
+  --bg-surface: #0a0a0a;
+  --bg-sidebar: #000000;
+  --bg-card: #050505;
+  --bg-card-hover: #121212;
+  --bg-input: #0a0a0a;
+
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-glow: rgba(99, 102, 241, 0.28);
+  --border-focus: #6366f1;
+
+  --primary: #6366f1;
+  --primary-glow: rgba(99, 102, 241, 0.2);
+  --primary-light: #818cf8;
+  --secondary: #06b6d4;
+  --secondary-glow: rgba(6, 182, 212, 0.2);
+  --emerald: #10b981;
+  --emerald-glow: rgba(16, 185, 129, 0.2);
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --purple: #a855f7;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --text-bright: #f8fafc;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  /* Minimized shadows to reduce GPU composition load and light emission */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.85);
+  --shadow-glow: none;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 9999px;
+
+  --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --sidebar-width: 268px;
+
+  color-scheme: dark;
+}
+
+/* Light is a warm porcelain rather than paper white: ivory cards on a soft
+   stone ground, warm charcoal text, hairline borders with a hint of sand.
+   Calmer on the eye over a long session than #fff on cool slate. */
+:root[data-theme='light'] {
+  --bg-base: #f3f0ea;
+  --bg-surface: #faf8f4;
+  --bg-sidebar: #f7f4ee;
+  --bg-card: #fcfbf8;
+  --bg-card-hover: #f1ede5;
+  --bg-input: #fdfcf9;
+
+  --border-subtle: #e5dfd3;
+  --border-glow: rgba(79, 70, 229, 0.18);
+  --border-focus: #4f46e5;
+
+  /* Higher-contrast accents: the dark theme's are chosen to glow against
+     near-black and would be illegible on white. */
+  --primary: #4f46e5;
+  --primary-glow: rgba(79, 70, 229, 0.2);
+  --primary-light: #6366f1;
+  --secondary: #0284c7;
+  --secondary-glow: rgba(2, 132, 199, 0.2);
+  --emerald: #059669;
+  --emerald-glow: rgba(5, 150, 105, 0.2);
+  --amber: #d97706;
+  --rose: #e11d48;
+  --purple: #7c3aed;
+
+  --text-bright: #1f1b16;
+  --text-main: #3f3a33;
+  --text-muted: #736b60;
+  --text-dim: #a39a8d;
+
+  /* Shadows tinted warm to match the ground; neutral black reads grey here. */
+  --shadow-sm: 0 1px 3px rgba(74, 56, 28, 0.06), 0 1px 2px rgba(74, 56, 28, 0.04);
+  --shadow-md: 0 4px 14px -2px rgba(74, 56, 28, 0.08), 0 2px 6px -1px rgba(74, 56, 28, 0.04);
+  --shadow-lg: 0 14px 32px -6px rgba(74, 56, 28, 0.12), 0 4px 10px -2px rgba(74, 56, 28, 0.05);
+  --shadow-glow: 0 0 20px -3px rgba(79, 70, 229, 0.15);
+
+  color-scheme: light;
+}
+
+/* Brightness steps between the two themes (ThemeContext SHADES). "bright"
+   is the light block above and "extra-dark" the :root default; these three
+   only swap the background tokens. */
+:root[data-shade='very-bright'] {
+  --bg-base: #fbfaf8;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f5f3ee;
+  --bg-input: #ffffff;
+}
+
+:root[data-shade='dim'] {
+  --bg-base: #22252b;
+  --bg-surface: #2a2e35;
+  --bg-sidebar: #1f2227;
+  --bg-card: #2a2e35;
+  --bg-card-hover: #333842;
+  --bg-input: #2a2e35;
+}
+
+:root[data-shade='dark'] {
+  --bg-base: #111318;
+  --bg-surface: #181b21;
+  --bg-sidebar: #0e1014;
+  --bg-card: #16191e;
+  --bg-card-hover: #1f232a;
+  --bg-input: #181b21;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text-main);
+  background-color: var(--bg-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+:root[data-theme='light'] body {
+  background:
+    radial-gradient(1100px 520px at 88% -8%, rgba(99, 102, 241, 0.06), transparent 62%),
+    radial-gradient(760px 420px at -8% 18%, rgba(201, 169, 110, 0.12), transparent 60%),
+    var(--bg-base);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--text-bright);
+  letter-spacing: -0.02em;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.83rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--primary-glow);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px var(--primary-glow);
+}
+
+.btn-outline {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  color: var(--text-bright);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--border-glow);
+  background: var(--bg-card-hover);
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px var(--emerald-glow);
+}
+
+.btn-success:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px var(--emerald-glow);
+}
+
+.btn-danger {
+  background: transparent;
+  border-color: var(--rose);
+  color: var(--rose);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-icon:hover {
+  color: var(--text-bright);
+  border-color: var(--border-glow);
+}
+
+.btn-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ------------------------------------------------------------------ forms */
+input[type='text'],
+input[type='password'],
+input[type='date'],
+input[type='number'],
+select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--text-bright);
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+
+/* ------------------------------------------------------------------ cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-theme='light'] .card {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.12rem 0.5rem;
+  background: var(--primary-glow);
+  border: 1px solid var(--border-glow);
+  color: var(--primary-light);
+  border-radius: var(--radius-full);
+}
+
+/* ------------------------------------------------------------------ misc */
+.muted {
+  color: var(--text-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.banner.error {
+  border-color: var(--rose);
+  color: var(--rose);
+  background: rgba(244, 63, 94, 0.10);
+}
+
+.banner.success {
+  border-color: var(--emerald);
+  color: var(--emerald);
+  background: var(--emerald-glow);
+}
+
+.banner.info {
+  border-color: var(--border-glow);
+  color: var(--text-main);
+}
+
+.banner svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--text-muted);
+}
+
+.empty-state .empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-lg);
+  display: grid;
+  place-items: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 0.4rem;
+}
+
+.empty-state .empty-icon svg {
+  width: 28px;
+  height: 28px;
+  color: var(--primary-light);
+}
+
+.empty-state h2 {
+  font-size: 1.2rem;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border-subtle);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.app-boot {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
